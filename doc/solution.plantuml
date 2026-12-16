@@ -37,5 +37,22 @@ PartieMonoJoueur --> "1 -tourCourant      " Tour
 
 Tour --> "        0..1 -suivant" Tour
 Tour <|-- DernierTour
+interface IPartieMultiJoueurs {
+  +demarreNouvellePartie(nomsDesJoueurs: String[]): String
+  +enregistreLancer(nombreDeQuillesAbattues: int): String
+  +scorePour(nomDuJoueur: String): int
+}
 
+class PartieMultiJoueurs {
+  -noms: List<String>
+  -indiceJoueurCourant: int
+  +demarreNouvellePartie(nomsDesJoueurs: String[]): String
+  +enregistreLancer(nombreDeQuillesAbattues: int): String
+  +scorePour(nomDuJoueur: String): int
+  -estTerminee(): boolean
+  -messageProchainTir(): String
+}
+
+IPartieMultiJoueurs <|.. PartieMultiJoueurs
+PartieMultiJoueurs *--> "1..*" PartieMonoJoueur : parties
 @enduml
